@@ -1,0 +1,48 @@
+/* The source is a 983 × 440 composite. Split it at the black gutter so
+   the crack detail remains readable on small screens. */
+.weld-figure {
+  grid-column: 1 / -1;
+  margin: 1.5rem 0 2rem;
+  min-width: 0;
+  max-width: 983px;
+  container-type: inline-size;
+}
+.weld-panels {
+  display: grid;
+  grid-template-columns: 698fr 285fr;
+}
+.weld-overview, .weld-detail {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  background: black;
+}
+.weld-overview { aspect-ratio: 698 / 440; }
+.weld-detail { aspect-ratio: 285 / 440; container-type: inline-size; }
+.weld-panels img {
+  display: block;
+  position: absolute;
+  top: 0;
+  max-width: none;
+  height: 100%;
+}
+.weld-overview img { left: 0; width: 140.830946%; }
+.weld-detail img { right: 0; width: 344.912281%; }
+/* Cover the raster annotation at y=34–52 without changing the source. */
+.weld-phase {
+  position: absolute;
+  inset: 6.6% 1.75% auto 0;
+  height: 6.4%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #10282c;
+  font: bold 16px/1.1 Arial, sans-serif;
+  font-size: 6.3cqw;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+@container (max-width: 839px) {
+  .weld-panels { grid-template-columns: 100%; gap: 12px; }
+  .weld-detail { width: min(100%, 340px); justify-self: center; }
+}
